@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · Venalux Studios</title>
+<meta name="description" content="Lumen, de Venalux Studios: clases interactivas de secundaria (12 a 18 años) en álgebra, matemáticas, informática, historia, ciencias sociales, biología, inglés y español.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar">
+ <a class="logo" href="#algebra-1" aria-label="Lumen, inicio">
+  <svg width="52" height="36" viewBox="0 0 58 40" aria-hidden="true"><rect width="58" height="40" rx="11" fill="#2f3df5"/><text x="7" y="29" font-family="Newsreader,Georgia,serif" font-style="italic" font-weight="600" font-size="27" fill="#fff">x</text><text x="22" y="27" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="19" fill="#fff">=</text><text x="37" y="28" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="22" fill="#ff6a3d">?</text></svg>
+  <div><b>Lumen</b><small>por Venalux Studios</small></div></a>
+ <nav class="subj" id="subj" aria-label="Materias"></nav>
+ <div class="xp"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="ring" cx="19" cy="19" r="15" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" style="transition:stroke-dashoffset .5s"/></svg>
+  <div><span id="lvl">Nivel 1</span><small id="xpn">0 XP</small></div></div>
+</div>
+
+<section class="hero" id="hero"><div class="glyph" id="glyph" aria-hidden="true"></div><div class="in">
+ <div><div class="kick" id="hkick"></div><h1 id="htitle"></h1><p id="hdesc"></p></div>
+ <div class="stats"><div class="stat"><b id="pct">0%</b><span>completado</span></div><div class="stat"><b id="nles">0</b><span>lecciones</span></div><div class="stat"><b id="xpbig">0</b><span>puntos XP</span></div></div>
+</div></section>
+
+<div class="wrap">
+ <aside class="side"><h3>Temario</h3><nav class="tl" id="units" aria-label="Lecciones"></nav>
+  <div class="row" style="margin-top:18px"><label class="sr" for="msel" style="font:700 13px 'Plus Jakarta Sans';color:var(--soft)">Cambiar de materia</label><select id="msel" style="width:100%"></select></div></aside>
+ <main id="main"></main>
+</div>
+<footer><span>Lumen · Venalux Studios, una empresa de OPALO INC</span><span>Contenido para secundaria (12 a 18 años)</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="core.js"></script>
+<script src="materias/algebra.js"></script>
+<script src="materias/matematicas.js"></script>
+<script src="materias/informatica.js"></script>
+<script src="materias/historia.js"></script>
+<script src="materias/sociales.js"></script>
+<script src="materias/biologia.js"></script>
+<script src="materias/ingles.js"></script>
+<script src="materias/espanol.js"></script>
+<script>LUMEN.start()</script>
+</body>
+</html>

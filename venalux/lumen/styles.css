@@ -1,0 +1,145 @@
+/* VOICE: sereno y preciso, como un buen libro de texto moderno; cercano sin ser infantil
+   IDEA: un laboratorio de ideas: cada lección es una mesa de trabajo donde el concepto se toca
+   PICTURE: el banco de pruebas (balanza, gráfica) ocupa el centro de cada lección, grande y limpio
+   COLOUR and TYPE: papel cálido, tinta, ultramar dominante, coral como chispa · Plus Jakarta Sans + Inter, variables en Newsreader itálica
+   LAYOUT: barra superior fina, banda de curso a todo ancho, temario tipo línea de tiempo + lección; se apila bajo 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0c0e13);--card:light-dark(#ffffff,#151821);--lab:light-dark(#f2f3fa,#10131c);
+--ink:light-dark(#121417,#eceef3);--soft:light-dark(#5b616e,#9aa1b2);--line:light-dark(#e6e5df,#252937);
+--co:#2f3df5;--cot:light-dark(#2f3df5,#8e97ff);--co2:light-dark(#eceeff,#1c2150);
+--ac:#ff6a3d;--ac2:light-dark(#ffe6dc,#3b1f16);--act:light-dark(#b23d16,#ffab8d);
+--ok:light-dark(#12805c,#4ed6a0);--ok2:light-dark(#e3f5ee,#0f2c22);--bad:light-dark(#cf3a2e,#ff7b6e);--bad2:light-dark(#fde8e6,#3a1714);
+--sh:0 1px 2px rgba(16,20,40,.05),0 8px 28px -12px rgba(16,20,40,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.ui{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4vw,46px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.v,.eq i{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:600;color:var(--cot)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;border-radius:12px;border:0;background:var(--co);color:#fff;padding:10px 18px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -8px rgba(47,61,245,.7)}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=number],select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:6px 12px;width:104px}
+input[type=range]{width:100%;accent-color:var(--co);min-height:30px}
+/* barra superior */
+.bar{display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo b{font:800 22px "Plus Jakarta Sans";letter-spacing:-.03em}.logo small{display:block;font:500 12px Inter;color:var(--soft);margin-top:-2px}
+.subj{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
+.subj a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;font:600 14px "Plus Jakarta Sans";color:var(--soft);white-space:nowrap}
+.subj a.on{background:var(--ink);color:var(--bg)}.subj a:not(.on):hover{background:var(--lab);color:var(--ink)}
+.xp{flex:none;display:flex;align-items:center;gap:10px;font:700 14px "Plus Jakarta Sans"}
+.xp svg{transform:rotate(-90deg)}.xp small{display:block;font:500 12px Inter;color:var(--soft)}
+/* banda del curso */
+.hero{background:var(--hero,#2f3df5);transition:background .4s;color:#fff;padding:clamp(28px,4vw,52px) max(4vw,16px);position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;position:relative}
+.hero .kick{font:600 14px "Plus Jakarta Sans";opacity:.8}
+.hero h1{font-size:clamp(36px,5vw,58px);margin:6px 0 10px}.hero p{max-width:60ch;opacity:.88}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap}.stat b{display:block;font:800 30px "Plus Jakarta Sans";letter-spacing:-.02em}.stat span{font-size:14px;opacity:.8}
+.glyph{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font:italic 600 clamp(160px,26vw,340px)/1 Newsreader,serif;color:rgba(255,255,255,.08);pointer-events:none;white-space:nowrap}
+/* estructura */
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;max-width:1240px;margin:0 auto;padding:34px max(4vw,16px) 64px}
+.side{position:sticky;top:86px;align-self:start}
+.side h3{font-size:13px;color:var(--soft);font-weight:700;margin:0 0 12px 4px;letter-spacing:0}
+.tl{display:grid;gap:2px;position:relative}
+.tl::before{content:"";position:absolute;left:23px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.tl a{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;color:var(--ink);text-decoration:none;position:relative}
+.tl a:hover{background:var(--card)}.tl a.on{background:var(--card);box-shadow:var(--sh)}
+.tl i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font:700 13px "Plus Jakarta Sans";font-style:normal;position:relative}
+.tl a.on i{border-color:var(--co);color:var(--cot)}.tl a.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl span{font:600 15px/1.3 "Plus Jakarta Sans"}.tl small{display:block;font:400 13px Inter;color:var(--soft)}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px);margin-bottom:20px;box-shadow:var(--sh)}
+.meta{font:600 13px "Plus Jakarta Sans";color:var(--soft);display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.meta .pill{background:var(--co2);color:var(--cot);padding:3px 10px;border-radius:99px}
+.lead{color:var(--soft);max-width:66ch;margin-top:12px;font-size:17px}
+.lab{background:var(--lab);border-radius:18px;padding:clamp(14px,2.4vw,24px);margin-top:18px}
+.eq{font:600 clamp(28px,4.2vw,42px)/1.2 "Plus Jakarta Sans";text-align:center;letter-spacing:-.01em;margin:4px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{background:var(--ac2);color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15.5px}
+.note b{color:var(--act)}
+.msg{min-height:26px;font:600 15px "Plus Jakarta Sans";margin-top:12px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--co2);color:var(--cot);display:grid;place-items:center;font:700 12px "Plus Jakarta Sans"}
+.fig{position:relative;min-height:340px;border-radius:16px;background:var(--card);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.ctl label{display:flex;justify-content:space-between;font:700 15px "Plus Jakarta Sans";margin-top:14px}.ctl output{color:var(--cot)}
+.prog{display:flex;gap:6px;margin-top:14px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--ok)}
+.nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav2 a{text-decoration:none;font:700 15px "Plus Jakarta Sans";color:var(--cot);padding:12px 4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font:700 15px "Plus Jakarta Sans";transition:.35s;pointer-events:none;z-index:9}
+.toast.show{transform:translate(-50%,0);opacity:1}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.tl{grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);overflow-x:auto}.tl::before{display:none}.two{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}.subj{display:none}}
+@media(max-width:600px){.xp small{display:none}.fig{min-height:290px}.logo small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* componentes */
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px 16px;font:600 16px Inter,sans-serif;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--cot)}.opt:disabled{cursor:default}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--lab);font:700 13px "Plus Jakarta Sans"}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}.opt.no{border-color:var(--bad);background:var(--bad2)}
+.qhead{display:flex;justify-content:space-between;gap:10px;font:600 13px "Plus Jakarta Sans";color:var(--soft)}
+.qtext{font:700 clamp(20px,2.6vw,25px)/1.3 "Plus Jakarta Sans";margin-top:10px;letter-spacing:-.01em}
+.expl{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--lab);font-size:15.5px}
+.big{font:800 clamp(44px,7vw,76px)/1 "Plus Jakarta Sans";letter-spacing:-.03em;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.chip{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font:600 15px Inter;cursor:pointer}
+.chip.sel{border-color:var(--co);background:var(--co2);color:var(--cot)}.chip.placed{cursor:default;background:var(--ok2);border-color:transparent;font-size:14px;min-height:34px;padding:5px 12px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.bin{border:1.5px dashed var(--line);border-radius:16px;padding:14px;min-height:130px;background:var(--card);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;width:100%;font:inherit;color:inherit}
+.bin:hover{border-color:var(--cot)}.bin h3{margin-bottom:10px}.bin .chips{min-height:0}
+.olist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.olist li{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 8px 16px}
+.olist li span{flex:1;font-weight:600}.olist li em{font-style:normal;font:700 14px "Plus Jakarta Sans";color:var(--cot)}
+.olist li.ok{border-color:var(--ok);background:var(--ok2)}.olist li.no{border-color:var(--bad)}
+.olist button{min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:10px}
+.bit{min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font:800 28px "Plus Jakarta Sans";display:grid;align-content:center;gap:2px}
+.bit small{font:500 12px Inter;color:var(--soft)}.bit.on{background:var(--co);color:#fff;border-color:var(--co)}.bit.on small{color:rgba(255,255,255,.8)}
+.toggle{min-width:96px}.toggle.on{background:var(--ok);box-shadow:none}
+.lamp{width:84px;height:84px;border-radius:50%;margin:0 auto;background:var(--line);transition:.25s}.lamp.on{background:var(--ac);box-shadow:0 0 0 10px var(--ac2),0 0 40px var(--ac)}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px;font:600 15px Inter}table.tt td,table.tt th{padding:8px;border-bottom:1px solid var(--line);text-align:center}table.tt tr.cur{background:var(--co2)}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:320px;margin:0 auto}.grid100 i{aspect-ratio:1;border-radius:3px;background:var(--line)}.grid100 i.on{background:var(--hero,var(--co))}
+.fbar{display:flex;gap:4px;height:56px;margin:10px 0}.fbar i{flex:1;border-radius:8px;background:var(--line)}.fbar i.on{background:var(--hero,var(--co))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.wcard{border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:84px}
+.wcard b{display:block;font:800 20px "Plus Jakarta Sans"}.wcard span{color:var(--soft);font-size:14px}
+.cell-info{min-height:150px}
+.dna{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;font:800 22px "Plus Jakarta Sans"}
+.dna span{width:42px;height:46px;display:grid;place-items:center;border-radius:10px;color:#fff}
+.bA{background:#e0533d}.bT{background:#2f8f5b}.bC{background:#2f3df5}.bG{background:#c98a00}
+input.wide{width:min(100%,360px);text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wcard.seen{border-color:var(--ok);background:var(--ok2)}
+.wars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.war{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.war h3{font-size:18px}.war .yrs{font:700 13px "Plus Jakarta Sans";color:var(--soft)}
+.war .vs{font-size:15px}.war .vs b{color:var(--ink)}
+.win{display:flex;gap:8px;align-items:baseline;background:var(--ok2);border-radius:12px;padding:8px 12px;font-size:15px}
+.win em{font-style:normal;font:800 12px "Plus Jakarta Sans";color:var(--ok);flex:none}
+.win.draw{background:var(--lab)}.win.draw em{color:var(--soft)}
+.war p{font-size:14.5px;color:var(--soft)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filters button{min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font:600 14px "Plus Jakarta Sans";cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* pasos de la lección */
+.lhead{margin-bottom:20px}.lhead h1{margin-bottom:18px}
+.okpill{background:var(--ok2);color:var(--ok);padding:3px 10px;border-radius:99px}
+.stepbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:var(--card);border-radius:18px;padding:6px;box-shadow:var(--sh)}
+.stepbar button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:transparent;border-radius:13px;padding:10px 12px;cursor:pointer;min-height:56px}
+.stepbar button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lab);font:800 13px "Plus Jakarta Sans"}
+.stepbar button span{font:700 15px "Plus Jakarta Sans"}.stepbar small{display:block;font:500 12.5px Inter;color:var(--soft)}
+.stepbar button.on{background:var(--hero,var(--co));color:#fff}.stepbar button.on b{background:rgba(255,255,255,.22);color:#fff}.stepbar button.on small{color:rgba(255,255,255,.82)}
+.stepnext{justify-content:flex-end;margin:-4px 0 20px}
+.hintb small{font:600 12px Inter;color:var(--act);margin-left:4px}.hintb:disabled small{color:inherit}
+.hint{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--co2);font-size:15.5px}
+.opt.gone{opacity:.35;text-decoration:line-through}
+.concept{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.concept>div{background:var(--lab);border-radius:16px;padding:14px 16px;font-size:15.5px}.concept b{display:block;font:800 16px "Plus Jakarta Sans";margin-bottom:4px}
+.example{border-left:4px solid var(--hero,var(--co));padding:6px 0 6px 14px;margin-top:14px;font-size:15.5px}
